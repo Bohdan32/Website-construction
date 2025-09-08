@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), sans-serif;
+}
+.custom-corner-border {
+  position: relative;
+}
+.custom-corner-border::before,
+.custom-corner-border::after,
+.custom-corner-border .corner-bl,
+.custom-corner-border .corner-br,
+.custom-corner-border .bottom-line {
+  content: '';
+  position: absolute;
+  box-sizing: border-box;
+}
+.custom-corner-border::before {
+  top: 0; left: 0;
+  width: 18px; height: 18px;
+  border-top: 1px solid #BFDBFE;
+  border-left: 1px solid #BFDBFE;
+}
+.custom-corner-border::after {
+  top: 0; right: 0;
+  width: 18px; height: 18px;
+  border-top: 1px solid #BFDBFE;
+  border-right: 1px solid #BFDBFE;
+}
+.custom-corner-border .corner-bl {
+  left: 0; bottom: 0;
+  width: 18px; height: 18px;
+  border-bottom: 1px solid #BFDBFE;
+  border-left: 1px solid #BFDBFE;
+}
+.custom-corner-border .corner-br {
+  right: 0; bottom: 0;
+  width: 18px; height: 18px;
+  border-bottom: 1px solid #BFDBFE;
+  border-right: 1px solid #BFDBFE;
+}
+.custom-corner-border .bottom-line {
+  left: 18px; right: 18px; bottom: 0;
+  height: 0;
+  border-bottom: 1px solid #BFDBFE;
+  z-index: 1;
+}
